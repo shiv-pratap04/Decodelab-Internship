@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell — Stories Worth Reading</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-container">
+      <a href="#" class="logo">Ink<span>well</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" class="nav-link active">Home</a></li>
+        <li><a href="#" class="nav-link">Technology</a></li>
+        <li><a href="#" class="nav-link">Design</a></li>
+        <li><a href="#" class="nav-link">Science</a></li>
+        <li><a href="#" class="nav-link">Culture</a></li>
+        <li><a href="#" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="search-wrap" id="searchWrap">
+          <button class="search-toggle" id="searchToggle" aria-label="Toggle search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <div class="search-box" id="searchBox">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Search articles…" autocomplete="off" />
+            <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+        <button class="btn-subscribe" id="headerSubscribeBtn">Subscribe</button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== MOBILE MENU ========== -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#" class="mobile-link">Home</a>
+    <a href="#" class="mobile-link">Technology</a>
+    <a href="#" class="mobile-link">Design</a>
+    <a href="#" class="mobile-link">Science</a>
+    <a href="#" class="mobile-link">Culture</a>
+    <a href="#" class="mobile-link">About</a>
+    <div class="mobile-search">
+      <input type="text" id="mobileSearchInput" placeholder="Search articles…" />
+    </div>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="live-dot"></span>
+            Editor's Pick
+          </div>
+          <h1 class="hero-title">
+            The <em>Quiet Revolution</em> in How We Read the Web
+          </h1>
+          <p class="hero-desc">
+            Algorithmic feeds have fragmented our attention — but a new wave of independent publishing is bringing depth, context, and trust back to digital reading.
+          </p>
+          <div class="hero-meta">
+            <div class="author-chip">
+              <div class="avatar av-mocha">SR</div>
+              <span>Sophia Reed</span>
+            </div>
+            <span class="sep">·</span>
+            <span>8 min read</span>
+            <span class="sep">·</span>
+            <time>Jun 8, 2026</time>
+          </div>
+          <a href="#" class="btn-read-more" id="heroReadMore">Read article <span class="arrow">→</span></a>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-visual-inner">
+            <div class="skeleton-lines">
+              <div class="sk-line sk-title"></div>
+              <div class="sk-line sk-long"></div>
+              <div class="sk-line sk-med"></div>
+              <div class="sk-line sk-short"></div>
+              <div class="sk-line sk-long"></div>
+              <div class="sk-line sk-med"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CATEGORY FILTER ========== -->
+  <div class="category-bar-wrap">
+    <div class="container">
+      <div class="category-bar" id="categoryBar" role="tablist" aria-label="Filter by category">
+        <button class="cat-pill active" data-cat="all" role="tab" aria-selected="true">All</button>
+        <button class="cat-pill" data-cat="technology" role="tab" aria-selected="false">Technology</button>
+        <button class="cat-pill" data-cat="design" role="tab" aria-selected="false">Design</button>
+        <button class="cat-pill" data-cat="science" role="tab" aria-selected="false">Science</button>
+        <button class="cat-pill" data-cat="culture" role="tab" aria-selected="false">Culture</button>
+        <button class="cat-pill" data-cat="health" role="tab" aria-selected="false">Health</button>
+        <button class="cat-pill" data-cat="finance" role="tab" aria-selected="false">Finance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-wrap" id="main">
+    <div class="container">
+      <div class="content-layout">
+
+        <!-- Articles -->
+        <section class="articles-section">
+          <div class="section-head">
+            <h2 class="section-title">Latest Stories</h2>
+            <button class="view-all-btn" id="viewAllBtn">View all →</button>
+          </div>
+
+          <div class="articles-grid" id="articlesGrid">
+
+            <!-- Featured -->
+            <article class="card card-featured" data-category="technology" tabindex="0">
+              <div class="card-img">
+                <div class="card-img-bg bg-tech"></div>
+                <span class="card-badge">Technology</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Why AI Still Can't Replace the Human Curiosity That Drives Great Journalism</h3>
+                <p class="card-excerpt">As newsrooms race to integrate large language models, veteran editors argue the irreplaceable element isn't writing ability — it's the instinct to ask the uncomfortable question in the first place.</p>
+                <footer class="card-footer">
+                  <div class="card-author">
+                    <div class="avatar av-mocha av-sm">MK</div>
+                    Marcus Kim
+                  </div>
+                  <div class="card-meta-right">
+                    <span>12 min</span>
+                    <span class="sep">·</span>
+                    <span>Jun 7</span>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article class="card" data-category="design" tabindex="0">
+              <div class="card-img">
+                <div class="card-img-bg bg-design">
+                  <span class="card-icon">🎨</span>
+                </div>
+                <span class="card-badge">Design</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">The 2025 Aesthetic: Warmth, Grain, and the Retreat from Sterility</h3>
+                <p class="card-excerpt">Flat glass morphism is out. Designers are embracing imperfection — textured surfaces, muted earth tones, and honest typography.</p>
+                <footer class="card-footer">
+                  <div class="card-author">
+                    <div class="avatar av-blue av-sm">AL</div>
+                    Anika Lowe
+                  </div>
+                  <div class="card-meta-right">
+                    <span>6 min</span>
+                    <span class="sep">·</span>
+                    <span>Jun 6</span>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article class="card" data-category="science" tabindex="0">
+              <div class="card-img">
+                <div class="card-img-bg bg-science">
+                  <span class="card-icon">🔬</span>
+                </div>
+                <span class="card-badge">Science</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Inside the Lab Where Researchers Are Printing Human Cartilage</h3>
+                <p class="card-excerpt">Bioprinting has moved from science fiction to clinical trials. One team in Bangalore is leading the charge with a novel hydrogel formulation.</p>
+                <footer class="card-footer">
+                  <div class="card-author">
+                    <div class="avatar av-green av-sm">PN</div>
+                    Priya Nair
+                  </div>
+                  <div class="card-meta-right">
+                    <span>9 min</span>
+                    <span class="sep">·</span>
+                    <span>Jun 5</span>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article class="card" data-category="culture" tabindex="0">
+              <div class="card-img">
+                <div class="card-img-bg bg-culture">
+                  <span class="card-icon">📚</span>
+                </div>
+                <span class="card-badge">Culture</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">How BookTok Revived the Forgotten Genre of Slow Fiction</h3>
+                <p class="card-excerpt">Short-form video was supposed to kill long-form reading. Instead, a generation is discovering the meditative power of books that resist the plot.</p>
+                <footer class="card-footer">
+                  <div class="card-author">
+                    <div class="avatar av-purple av-sm">JW</div>
+                    Jade Wu
+                  </div>
+                  <div class="card-meta-right">
+                    <span>5 min</span>
+                    <span class="sep">·</span>
+                    <span>Jun 4</span>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article class="card" data-category="health" tabindex="0">
+              <div class="card-img">
+                <div class="card-img-bg bg-health">
+                  <span class="card-icon">🏃</span>
+                </div>
+                <span class="card-badge">Health</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">The Case Against Optimizing Every Hour of Your Sleep</h3>
+                <p class="card-excerpt">Wearables have turned sleep into a performance metric. But chronobiologists warn that obsessing over your scores may do more harm than good.</p>
+                <footer class="card-footer">
+                  <div class="card-author">
+                    <div class="avatar av-mocha av-sm">SR</div>
+                    Sophia Reed
+                  </div>
+                  <div class="card-meta-right">
+                    <span>7 min</span>
+                    <span class="sep">·</span>
+                    <span>Jun 3</span>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+            <article class="card" data-category="finance" tabindex="0">
+              <div class="card-img">
+                <div class="card-img-bg bg-finance">
+                  <span class="card-icon">📈</span>
+                </div>
+                <span class="card-badge">Finance</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">The New Wave of Frugal Investing: Why Gen Z Is Rejecting FOMO Finance</h3>
+                <p class="card-excerpt">After the meme stock era burned a generation of first-time investors, a quieter philosophy of boring, consistent indexing is taking hold.</p>
+                <footer class="card-footer">
+                  <div class="card-author">
+                    <div class="avatar av-blue av-sm">MK</div>
+                    Marcus Kim
+                  </div>
+                  <div class="card-meta-right">
+                    <span>10 min</span>
+                    <span class="sep">·</span>
+                    <span>Jun 2</span>
+                  </div>
+                </footer>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- No results -->
+          <div class="no-results hidden" id="noResults">
+            <p>No articles found. Try a different search or category.</p>
+          </div>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Sidebar">
+
+          <!-- Newsletter -->
+          <div class="widget widget-newsletter">
+            <h3 class="widget-title">Stay in the loop</h3>
+            <p>Get the best stories every Tuesday morning. No spam, ever.</p>
+            <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="your@email.com" />
+            <button class="btn-nl" id="newsletterBtn">Subscribe free →</button>
+          </div>
+
+          <!-- Trending -->
+          <div class="widget">
+            <h3 class="widget-title">Trending Now</h3>
+            <ol class="trending-list" id="trendingList">
+              <li class="trending-item">
+                <span class="trend-num">01</span>
+                <div class="trend-content">
+                  <p class="trend-title">The Minimalist Case for Owning Fewer Apps</p>
+                  <span class="trend-meta">2.4k reads · Technology</span>
+                </div>
+              </li>
+              <li class="trending-item">
+                <span class="trend-num">02</span>
+                <div class="trend-content">
+                  <p class="trend-title">Why India's Infrastructure Boom Is Changing Everything</p>
+                  <span class="trend-meta">1.8k reads · Finance</span>
+                </div>
+              </li>
+              <li class="trending-item">
+                <span class="trend-num">03</span>
+                <div class="trend-content">
+                  <p class="trend-title">The Science of Micro-Habits and Why They Actually Work</p>
+                  <span class="trend-meta">1.5k reads · Health</span>
+                </div>
+              </li>
+              <li class="trending-item">
+                <span class="trend-num">04</span>
+                <div class="trend-content">
+                  <p class="trend-title">Open-Source Models Are Closing the Gap Fast</p>
+                  <span class="trend-meta">1.2k reads · Technology</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Tags -->
+          <div class="widget">
+            <h3 class="widget-title">Popular Tags</h3>
+            <div class="tags-cloud" id="tagsCloud">
+              <button class="tag">AI</button>
+              <button class="tag">Design</button>
+              <button class="tag">Startups</button>
+              <button class="tag">Climate</button>
+              <button class="tag">Web3</button>
+              <button class="tag">Productivity</button>
+              <button class="tag">Mental Health</button>
+              <button class="tag">India</button>
+              <button class="tag">Open Source</button>
+              <button class="tag">Books</button>
+            </div>
+          </div>
+
+          <!-- Authors -->
+          <div class="widget">
+            <h3 class="widget-title">Top Writers</h3>
+            <ul class="authors-list" id="authorsList">
+              <li class="author-row">
+                <div class="avatar av-mocha av-lg">SR</div>
+                <div class="author-info">
+                  <p class="author-name">Sophia Reed</p>
+                  <p class="author-role">Science &amp; Health</p>
+                </div>
+                <span class="author-count">24 articles</span>
+              </li>
+              <li class="author-row">
+                <div class="avatar av-blue av-lg">MK</div>
+                <div class="author-info">
+                  <p class="author-name">Marcus Kim</p>
+                  <p class="author-role">Technology</p>
+                </div>
+                <span class="author-count">31 articles</span>
+              </li>
+              <li class="author-row">
+                <div class="avatar av-purple av-lg">AL</div>
+                <div class="author-info">
+                  <p class="author-name">Anika Lowe</p>
+                  <p class="author-role">Design &amp; Culture</p>
+                </div>
+                <span class="author-count">18 articles</span>
+              </li>
+              <li class="author-row">
+                <div class="avatar av-green av-lg">PN</div>
+                <div class="author-info">
+                  <p class="author-name">Priya Nair</p>
+                  <p class="author-role">Science</p>
+                </div>
+                <span class="author-count">15 articles</span>
+              </li>
+            </ul>
+          </div>
+
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-logo">Ink<span>well</span></p>
+          <p class="footer-desc">Independent journalism for curious minds. We believe great writing still matters — and so does the time you spend reading it.</p>
+          <div class="footer-socials">
+            <button class="social-btn" aria-label="Twitter">𝕏</button>
+            <button class="social-btn" aria-label="LinkedIn">in</button>
+            <button class="social-btn" aria-label="RSS">RSS</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Topics</h4>
+          <ul>
+            <li><a href="#">Technology</a></li>
+            <li><a href="#">Design</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">Culture</a></li>
+            <li><a href="#">Health</a></li>
+            <li><a href="#">Finance</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Write for Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Inkwell. Built with HTML, CSS &amp; JS — no frameworks.</span>
+        <span>DecodeLabs Full Stack Internship · Project 1</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SUBSCRIBE MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <div class="modal-icon">✉</div>
+      <h2 class="modal-title" id="modalTitle">Join 12,000+ readers</h2>
+      <p class="modal-desc">Get the best stories delivered to your inbox every Tuesday. No spam — unsubscribe anytime.</p>
+      <input type="email" id="modalEmail" class="modal-input" placeholder="your@email.com" />
+      <button class="modal-btn" id="modalBtn">Subscribe free</button>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
